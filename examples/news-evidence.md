@@ -17,7 +17,7 @@ If the first command cannot import Harbor, install the project's `tier3` extra i
 
 ## Source notes
 
-This guide lives under `evals/` because a README in the skill root is installed into the skill arm. These notes describe the intended judgments and must stay out of the agent inputs.
+This guide sits beside the [skill directory](news-evidence/) because Harbor installs a root README into the skill arm. The source notes explain the expected judgments and must stay out of the agent inputs.
 
 The inputs are short paraphrases of public records retrieved on 2026-12-26 UTC. Each task uses only the supplied extracts. The quoted source credits identify publishers. No full articles, images or model outputs are bundled.
 
