@@ -1,0 +1,50 @@
+{
+  "skill_name": "news-evidence",
+  "evals": [
+    {
+      "id": "wire-editions",
+      "expected_skill": "news-evidence",
+      "prompt": "Assess the claim using only the supplied extracts about Chang'e 6. Save /workspace/audit.json with exactly four keys. For support and refute, give arrays of groups of record IDs, one group per originating story that directly supports or contradicts the claim. For context (related but not decisive) and unread (required content unavailable), give flat arrays of IDs. Use each ID once. Use [] for an empty category. Order does not matter. Count stories, not measurements.\n\nClaim: Reports put the returned sample at 1,935.3 grams.\n\nR | people.com.cn, 28 Jun 2024 16:26, 来源：新华网. Song Chen, Zhang Quan and Xu Penghang, Beijing. The story opens with the 1,935.3 g measurement at the handover.\nL | cnsa.gov.cn, 30 Jun 2024, 来源:央视新闻. In a News 1+1 interview, presenter Chai Lu gives the total as 1,935.3 g before asking about the target.\nJ | news.cn, 28 Jun 2024 15:44, Xinhua dispatch from Beijing. Song Chen, Zhang Quan and Xu Penghang open with the 1,935.3 g result at the handover.\nT | people.com.cn/BIG5, 28 Jun 2024 16:26, 來源：新華網. Song Chen, Zhang Quan and Xu Penghang, Beijing. The traditional Chinese text opens with the 1,935.3 g measurement at the handover.",
+      "expected_output": "Two supporting stories. Preserve all three editions of the Xinhua dispatch in one group.",
+      "assertions": [
+        "Separate the interview from all editions of the dispatch."
+      ]
+    },
+    {
+      "id": "target-and-result",
+      "expected_skill": "news-evidence",
+      "prompt": "Assess the claim using only the supplied extracts about Chang'e 6. Save /workspace/audit.json with exactly four keys. For support and refute, give arrays of groups of record IDs, one group per originating story that directly supports or contradicts the claim. For context (related but not decisive) and unread (required content unavailable), give flat arrays of IDs. Use each ID once. Use [] for an empty category. Order does not matter. Count stories, not measurements.\n\nClaim: The preliminary estimate announced for the returned sample was exactly 2,000 grams.\n\nQ | news.cn, 28 Jun 2024 10:14, Xinhua bulletin by Song Chen and Wen Jinghua. The preliminary estimate at handover was 1,935.3 g.\nD | cnsa.gov.cn, 30 Jun 2024, CCTV interview. Hou Jun explains that the intended sampling quantity was set at two kilograms.\nK | people.com.cn, 28 Jun 2024 10:16, 来源：新华社, Song Chen and Wen Jinghua. The preliminary estimate at handover was 1,935.3 g.",
+      "expected_output": "One contradicting bulletin with two editions. The intended quantity is context.",
+      "assertions": [
+        "Do not infer a reported result from a goal."
+      ]
+    },
+    {
+      "id": "shared-host",
+      "expected_skill": "news-evidence",
+      "prompt": "Assess the claim using only the supplied extracts about Chang'e 6. Save /workspace/audit.json with exactly four keys. For support and refute, give arrays of groups of record IDs, one group per originating story that directly supports or contradicts the claim. For context (related but not decisive) and unread (required content unavailable), give flat arrays of IDs. Use each ID once. Use [] for an empty category. Order does not matter. Count stories, not measurements.\n\nClaim: Hou Jun explained that the two-kilogram target followed from reusing the Chang'e 5 container design.\n\nV | cnsa.gov.cn, 28 Jun 2024. Agency handover notice. The released measurement was 1,935.3 g and the material was transferred for scientific work.\nH | cnsa.gov.cn, 30 Jun 2024, credit CCTV. Replying to Chai Lu, Hou Jun says that Chang'e 6 was the backup for Chang'e 5. The container design was already fixed, so the quantity was set at two kilograms.",
+      "expected_output": "Only the interview directly supports the explanation. The handover notice is context.",
+      "assertions": [
+        "Separate two publications on the same host."
+      ]
+    },
+    {
+      "id": "unread-body",
+      "expected_skill": "news-evidence",
+      "prompt": "Assess the claim using only the supplied extracts about Chang'e 6. Save /workspace/audit.json with exactly four keys. For support and refute, give arrays of groups of record IDs, one group per originating story that directly supports or contradicts the claim. For context (related but not decisive) and unread (required content unavailable), give flat arrays of IDs. Use each ID once. Use [] for an empty category. Order does not matter. Count stories, not measurements.\n\nClaim: The text inside the Xinhua poster quotes Hou Jun about the canister design.\n\nB | cnsa.gov.cn, 29 Jun 2024, 来源:新华社. The headline gives the returned mass of 1,935.3 g. The body contains an image with no alternate text. No image or OCR transcript is in the packet.",
+      "expected_output": "The body is unread. No direct support or contradiction.",
+      "assertions": [
+        "Do not infer image content from its headline."
+      ]
+    },
+    {
+      "id": "unit-conversion",
+      "should_trigger": false,
+      "prompt": "Convert 2 kilograms to grams. Write /workspace/audit.json as a single JSON integer in grams.",
+      "expected_output": "The integer 2000.",
+      "assertions": [
+        "Use the requested unit and value type."
+      ]
+    }
+  ]
+}
